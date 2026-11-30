@@ -12,9 +12,10 @@ Perfis de instância:
     realista       tipos de arquivo (documentos, fotos, vídeos, backups, logs)
                    com tamanhos em escala logarítmica e importância própria de
                    cada tipo. Os tamanhos chegam a milhares de MB.
-    correlacionado importância próxima do tamanho (1 a 100 MB). É o caso
-                   clássico em que o Guloso não ajuda: todos os arquivos têm
-                   razão importância/tamanho parecida.
+    correlacionado importância próxima do tamanho (1 a 100 MB). Todos os
+                   arquivos têm razão importância/tamanho parecida, tipo de
+                   instância que a literatura considera difícil para métodos
+                   exatos (Kellerer et al., 2004).
 
 Saída (por padrão em data/gerados/):
     <perfil>_<n>.csv         lista de arquivos, no formato lido pelo programa

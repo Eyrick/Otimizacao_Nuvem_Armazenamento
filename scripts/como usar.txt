@@ -1,0 +1,4 @@
+python experiments/executar_experimentos.py --rapido
+python experiments/executar_experimentos.py
+
+- O --rapido leva menos de 1 s e serve para conferir que está tudo certo.
