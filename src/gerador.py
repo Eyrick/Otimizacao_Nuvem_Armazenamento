@@ -4,7 +4,8 @@ As instâncias reais (pastas dos integrantes) são pequenas demais para os
 experimentos com muitos arquivos. Este módulo gera arquivos fictícios com
 tamanho e importância sorteados de forma uniforme, em intervalos
 configuráveis. A mesma semente sempre produz a mesma instância (com a mesma
-versão do Python), o que torna os experimentos reproduzíveis.
+versão do Python), o que torna os experimentos reproduzíveis. Outros perfis
+de instância (realista e correlacionado) ficam em scripts/gerar_exemplos.py.
 
 Para os experimentos, `gerar_cenarios` combina quantidades de arquivos (n),
 capacidades (fração do tamanho total) e repetições. Para um mesmo n e uma

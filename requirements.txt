@@ -1,0 +1,4 @@
+# Dependência opcional: só é usada para gerar os gráficos
+# (experiments/gerar_tabelas_graficos.py). O restante do projeto usa apenas
+# a biblioteca padrão do Python.
+matplotlib

@@ -26,7 +26,7 @@ import csv
 import math
 import statistics
 import sys
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -122,7 +122,6 @@ class Tabela:
     linhas: list[list]
     casas: list[int | None]  # casas decimais por coluna (None: inteiro ou texto)
     nota: str = ""
-    extras: dict = field(default_factory=dict)
 
 
 def formatar(valor, casas, pt: bool) -> str:
@@ -164,7 +163,7 @@ def tabela_crescimento_n(linhas) -> Tabela:
     )
 
 
-def _tabela_pd(nome, titulo, eixo, rotulo_eixo, linhas, filtro, chave_eixo, n_de, c_de, nota):
+def _tabela_pd(nome, titulo, rotulo_eixo, linhas, filtro, chave_eixo, n_de, c_de, nota):
     pd = media_tempo_ms(linhas, lambda l: filtro(l) and l["algoritmo"] == NOME_PD, chave_eixo)
     gu = media_tempo_ms(linhas, lambda l: filtro(l) and l["algoritmo"] == NOME_GULOSO, chave_eixo)
     chaves = list(pd)
@@ -185,7 +184,7 @@ def _tabela_pd(nome, titulo, eixo, rotulo_eixo, linhas, filtro, chave_eixo, n_de
 def tabela_pd_varia_n(linhas, capacidade_fixa) -> Tabela:
     return _tabela_pd(
         "tabela2a_pd_varia_n", f"Experimento 2a: Programação Dinâmica com C fixo ({capacidade_fixa} MB)",
-        "n", "n", linhas, lambda l: l["experimento"] == "2a_varia_n", lambda l: l["n"],
+        "n", linhas, lambda l: l["experimento"] == "2a_varia_n", lambda l: l["n"],
         lambda n: n, lambda n: capacidade_fixa,
         "Se o tempo é proporcional a n · C, a coluna 'ns por unidade de n · C' fica "
         "aproximadamente constante e a razão acompanha a esperada.",
@@ -195,7 +194,7 @@ def tabela_pd_varia_n(linhas, capacidade_fixa) -> Tabela:
 def tabela_pd_varia_c(linhas, n_fixo) -> Tabela:
     return _tabela_pd(
         "tabela2b_pd_varia_c", f"Experimento 2b: Programação Dinâmica com n fixo ({n_fixo} arquivos)",
-        "C", "C (MB)", linhas, lambda l: l["experimento"] == "2b_varia_c", lambda l: l["capacidade"],
+        "C (MB)", linhas, lambda l: l["experimento"] == "2b_varia_c", lambda l: l["capacidade"],
         lambda c: n_fixo, lambda c: c,
         "O Guloso não depende de C: seu tempo fica estável enquanto o da PD cresce com C.",
     )
@@ -312,8 +311,7 @@ def _referencia(ax, xs, ys, rotulo):
 
 
 def _legenda(ax, **kw):
-    leg = ax.legend(frameon=False, fontsize=10, labelcolor=TEXTO, **kw)
-    return leg
+    ax.legend(frameon=False, fontsize=10, labelcolor=TEXTO, **kw)
 
 
 def _fracoes_texto(linhas) -> str:

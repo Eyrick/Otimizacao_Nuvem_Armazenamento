@@ -291,7 +291,7 @@ def resumir(chave: str, linhas) -> None:
     )
 
 
-def principal(argv: list[str] | None = None, plano_base=None) -> int:
+def principal(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(
         description="Executa os experimentos computacionais do projeto.",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
@@ -309,7 +309,7 @@ def principal(argv: list[str] | None = None, plano_base=None) -> int:
         p.error("--medicoes deve ser pelo menos 1.")
     args.exp = [f"exp{e}" for e in args.exp]
 
-    plano = plano_base or (PLANO_RAPIDO if args.rapido else PLANO_COMPLETO)
+    plano = PLANO_RAPIDO if args.rapido else PLANO_COMPLETO
     saida = Path(args.saida)
     saida.mkdir(parents=True, exist_ok=True)
 
