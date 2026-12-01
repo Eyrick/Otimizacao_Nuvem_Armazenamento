@@ -6,7 +6,7 @@ Dado um conjunto de arquivos, cada um com tamanho (MB) e importância (1 a 100),
 
 ## Integrantes
 
-- [preencher]
+- Octávio Eyrick Almeida Galvão, Kauã Lucas Lima Costa, Ian Oliveira Silva, Sofia Duarte Rodrigues
 
 ## O problema
 
